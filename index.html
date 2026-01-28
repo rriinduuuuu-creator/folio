@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Alyshaaa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #a2d2ff;
+            --soft-purple: #cdb4db;
+            --dark-purple: #af7dbd;
+            --bg-light: #fdfaf3;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: #555;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(175, 125, 189, 0.1);
+            z-index: 1000;
+        }
+
+        nav h2 { color: var(--dark-purple); }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 20px; }
+        nav a { text-decoration: none; color: var(--dark-purple); font-weight: 700; transition: 0.3s; }
+        nav a:hover { color: var(--primary-blue); }
+
+        header {
+            min-height: 70vh;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--soft-purple) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            border-bottom-left-radius: 60px;
+            border-bottom-right-radius: 60px;
+            padding: 100px 20px 60px 20px;
+        }
+
+        .profile-container {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 8px solid rgba(255, 255, 255, 0.3);
+            object-fit: cover;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            background-color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover { transform: scale(1.05); }
+
+        header h1 { font-size: 3rem; margin-bottom: 10px; }
+        header p { font-size: 1.2rem; background: rgba(255,255,255,0.25); padding: 5px 25px; border-radius: 30px; }
+
+        .container { max-width: 1000px; margin: auto; padding: 2rem; }
+        section { padding: 60px 0; }
+        .section-title { text-align: center; color: var(--dark-purple); margin-bottom: 40px; font-size: 2.2rem; }
+
+        .card {
+            background: var(--white);
+            border-radius: 35px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(175, 125, 189, 0.1);
+            margin-bottom: 30px;
+        }
+
+        /* Styling Riwayat Sekolah */
+        .edu-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f9f2ff;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .edu-item:hover { transform: scale(1.02); background: var(--primary-blue); color: white; }
+        .edu-icon { font-size: 2rem; margin-right: 20px; }
+        .edu-info strong { font-size: 1.1rem; display: block; }
+
+        /* Styling Keahlian */
+        .skill-item { margin-bottom: 20px; }
+        .skill-name { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 8px; }
+        .skill-bar { background: #eee; height: 15px; border-radius: 10px; overflow: hidden; }
+        .skill-progress { height: 100%; background: linear-gradient(90deg, var(--primary-blue), var(--soft-purple)); border-radius: 10px; }
+
+        h3 { color: var(--dark-purple); margin: 20px 0 10px 0; border-left: 4px solid var(--primary-blue); padding-left: 10px; }
+        ul { list-style: none; }
+        li { background: #f9f2ff; margin-bottom: 8px; padding: 10px 15px; border-radius: 12px; transition: 0.2s; }
+        li:hover { transform: translateX(10px); background: var(--primary-blue); color: white; }
+
+        .contact-box {
+            background: linear-gradient(135deg, var(--soft-purple), var(--dark-purple));
+            color: white;
+            padding: 40px;
+            border-radius: 40px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 35px;
+            background: white;
+            color: var(--dark-purple);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        footer { text-align: center; padding: 30px; color: var(--dark-purple); font-weight: bold; }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            nav ul { display: none; }
+            .profile-img { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>✨ Portofolio.</h2>
+        <ul>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#education">Sekolah</a></li>
+            <li><a href="#skills">Keahlian</a></li>
+            <li><a href="#experience">Prestasi</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <div class="profile-container">
+            <img src="profil.jpeg" alt="Foto Alysha" class="profile-img">
+        </div>
+        <h1>Halo! Aku Alysha🌈</h1>
+        <p>Student | Athlete | Explorer</p>
+    </header>
+
+    <div class="container">
+        
+        <section id="about">
+            <h2 class="section-title">Tentang Saya ✨</h2>
+            <div class="card">
+                <p style="text-align: center; font-size: 1.1rem;">
+                    Halo! Aku adalah siswa kelas XII di SMAN 1 Subang. Aku suka mencoba hal-hal baru dan senang berinteraksi dengan teman-teman. Selain itu, aku juga tertarik pada dunia kesehatan, pangan, dan hewan.
+                </p>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2 class="section-title">Riwayat Sekolah 📚</h2>
+            <div class="card">
+                <div class="edu-item">
+                    <div class="edu-icon">🏫</div>
+                    <div class="edu-info">
+                        <strong>SDIT Alamy Subang</strong>
+                    </div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-icon">🎒</div>
+                    <div class="edu-info">
+                        <strong>SMPIT ALAMY Subang</strong>
+                          </div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-icon">📚</div>
+                    <div class="edu-info">
+                        <strong>SMAN 1 Subang</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Keahlian & Skill 🚀</h2>
+            <div class="card">
+                <div class="skill-item">
+                    <div class="skill-name"><span>Renang (Swimming)</span><span>95%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name"><span>Kerjasama</span><span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2 class="section-title">Pengalaman & Prestasi 🏆</h2>
+            <div class="card">
+                <h3>Prestasi Renang 🥇</h3>
+                <ul>
+                    <li>🥇 Juara 1 Renang Putri - O2SN Kec. Subang (2017)</li>
+                    <li>🥉 Juara 3 Renang Putri - O2SN Kec. Subang (2018)</li>
+                    <li>🥈 Juara 2 Renang Putri - O2SN Kec. Subang (2019)</li>
+                </ul>
+
+                <h3>Organisasi & Hobi 🤝</h3>
+                <ul>
+                    <li>🤝 Anggota Bidang K3 OSIS SMPIT ALAMY Subang (2021)</li>
+                    <li>📖 Membaca Novel & 🎵 Mendengar Musik</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="contact-box">
+                <h2>Mari Berteman! 💌</h2>
+                <a href="mailto:alyshamugnidin@gmail.com" class="btn">Kirim Pesan</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Alysha💜 in Subang - 2026</p>
+    </footer>
+
+</body>
+</html>
